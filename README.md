@@ -41,17 +41,19 @@ python code/run_final.py --recompute                   # recompute the kind/onse
 python code/predict.py data/organizer preds.csv --split dev --labels data/organizer/dev_labels.csv
 ```
 
-`--recompute` and `predict.py` need the raw `.npz` series (see [Data](#data)). The cached features in `features/`
-are enough for everything else.
+`--recompute` and `predict.py` need the raw `.npz` series (see [Data](#data)); the simulated ones are included.
 
 ## Data
 
-The raw frame files (`series/*.npz`) are **not** in this repo because of their size (about 70 MB). The CSV files (case lists, labels and
-simulation truth) are included.
+**Our simulated dataset is included** (`data/sim_*/series/*.npz`, 600 series, about 60 MB). Each `.npz` has `frames`
+(5 x 112 x 112 counts) and `stage_nm` (logged stage position per frame), in the organizers' layout. Labels are in
+`dev_labels.csv` / `labels.csv`, and the injected artifact, onset frame, defocus and thickness are in `truth_details.csv`.
+They were made with the TEM-view simulator (commit 54f8bba), with settings fitted to the organizer cases, using the
+generator scripts in each folder. The **organizer** frames are not included; get them from the challenge repo above.
 
-| Folder | What | Where the `.npz` files come from |
+| Folder | What | How it was made |
 |---|---|---|
-| `data/organizer/` | 90 organizer cases: 30 labelled dev, 60 unlabelled test | The challenge folder of the TEM-view hackathon repo above (`series/`) |
+| `data/organizer/` | 90 organizer cases: 30 labelled dev, 60 unlabelled test | Organizers (frames not included: copy `series/` from the challenge repo) |
 | `data/sim_NF1/` | 100 cases we simulated (`syn03-*`), **training** | Regenerate with `make_series_v2.py` and TEM-view (commit 54f8bba) |
 | `data/sim_NF2/` | 200 class-balanced cases we simulated (`syn04-*`), **training** | `make_balanced.py` + `make_series_v2.py` |
 | `data/sim_NF3_timing_fix/` | 300 new simulated draws of the same case plans, **held-out check only** | `gen/` scripts |

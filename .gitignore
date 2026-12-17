@@ -1,5 +1,5 @@
 __pycache__/
 *.pyc
-data/**/series/
-*.npz
 .DS_Store
+# organizer frames: get them from the challenge repo
+data/organizer/series/
